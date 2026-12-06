@@ -1,0 +1,11 @@
+Quantidade de registros inseridos: 2000000
+Taxa maxima desejada de alarmes falsos: 0.05
+Tamanho do array de bits: 12470449
+Numero de funcoes hash: 4
+Memoria utilizada pelo array de bits: 1.49 MB
+Tempo de execucao da insercao de registros: 49.38 segundos
+Tempo de execucao das consultas: 10.84 segundos
+Quantidade de consultas dispensadas: 237117
+Quantidade de consultas definitivas realizadas: 262883
+Quantidade de alarmes falsos: 12883
+Taxa de alarmes falsos: 5.43%
