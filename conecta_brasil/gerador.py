@@ -30,7 +30,7 @@ def gerar_rede_conectada(caminho, n, m, custo_min=1, custo_max=1000, seed=42):
 
 
 def gerar_rede_desconectada(caminho, n, m, num_ilhas=3, custo_min=1, custo_max=1000, seed=99):
-    if num_ilhas < 2 or n < num_ilhas:
+    if num_ilhas < 2 or n < num_ilhas * 2:
         raise ValueError("Parâmetros inválidos para gerar rede desconectada.")
 
     rng = random.Random(seed)
