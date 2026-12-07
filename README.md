@@ -85,8 +85,34 @@ A solução funciona bem em sistemas de segurança em que o histórico é grande
 - Detectar senhas vazadas ou já usadas.
 - Barrar logo de início requisições de IPs ou tokens que nunca apareceram.
 
-Já em casos em que os registros mudam ou são removidos com frequência, ou em que um alarme falso tem custo alto e não pode ser confirmado em outra base, seria melhor outra estrutura ou uma variante do filtro.
+Já em casos em que os registros mudam ou são removidos com frequência, ou em que um alarme falso tem custo alto e não pode ser confirmado em outra base, seria melhor outra estrutura ou uma variante do filtro. 
 
+## Arquitetura e decisões de implementação
+
+### A solução tem três partes: o Bloom filter, que fica na memória e faz a verificação preliminar, o SQLite, que fica em disco e faz a verificação definitiva, e o script principal, que lê os arquivos e controla o fluxo. Primeiro o histórico é carregado no filtro e no banco. Depois cada consulta passa pelo filtro e só vai ao banco se ele não conseguir descartá-la.
+
+### Double hashing e velocidade
+
+- O Bloom filter precisa de k posições por registro. Calcular k funções hash independentes deixaria tudo mais lento, porque o custo de hash cresceria junto com o k. Com o double hashing, calculo só duas funções base, h1 e h2, e gero as outras pela fórmula (h1 + i · h2) mod m, com i de 0 a k−1.
+
+- O hash é a parte mais cara de cada operação, e com essa técnica o custo dele fica fixo (duas chamadas), não importa se o k é 4, 7 ou 10. Só entram contas simples de soma e módulo. Isso pesa porque são 2 milhões de inserções e 500 mil consultas, cada uma repetindo o cálculo. A qualidade não piora: as taxas de alarmes falsos observadas ficaram praticamente iguais às desejadas.
+
+### Inserção no banco em blocos
+
+- O histórico é lido linha a linha e os registros são acumulados em um lote, que é gravado no SQLite quando enche, com um único executemany e um commit por bloco. Isso traz duas vantagens:
+
+- Memória: o arquivo nunca é carregado inteiro. Só o lote atual fica na memória, e depois ele é esvaziado, então o consumo não cresce com o tamanho do histórico.
+Velocidade: um commit força uma escrita em disco. Fazer um por registro seriam 2 milhões de escritas. Com blocos de 1% da quantidade esperada, são cerca de 100.
+
+### Outras decisões
+
+- Cálculo automático de m e k: o usuário informa só a quantidade esperada de registros e a taxa máxima de alarmes falsos, e o resto sai das fórmulas. Nenhum valor fica fixo no código, e cada configuração é testada só mudando a entrada.
+bitarray para o array de bits: cada posição ocupa 1 bit de verdade. Uma lista ou bytearray gastaria no mínimo 8 vezes mais memória.
+- Índice na coluna do registro: a tabela usa o registro como chave primária, então a verificação definitiva custa O(log N) em vez de varrer a tabela inteira. A falta desse índice era o que deixava as consultas lentas.
+- Banco recriado a cada execução: o sentinela.db antigo é apagado antes da inserção. Assim, dados de execuções anteriores não se misturam com os da atual e as configurações ficam comparáveis.
+- Consultas em dois arquivos: o que o filtro descartou vai para definitivamente_desconhecido.txt, e o que precisou de confirmação vai para possivelmente_conhecido.txt, com o resultado do banco. Isso deixa o comportamento fácil de auditar.
+- Resultados por configuração: cada execução grava seu resumo em uma pasta própria, com memória, tempos, contadores e taxa de alarmes falsos. Os tempos são medidos com time.perf_counter(), separando inserção e consultas.
+- Taxa de alarmes falsos: calculada só sobre as consultas que realmente não existem no histórico (dispensadas + alarmes falsos). 
 
 # Operação Conecta Brasil (Questão 2)
 
