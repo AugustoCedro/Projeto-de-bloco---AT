@@ -1,0 +1,12 @@
+Conexão: 1 - 2
+Custo: 1
+Grupos independentes restantes: 4
+Conexão: 1 - 3
+Custo: 1
+Grupos independentes restantes: 3
+Conexão: 3 - 4
+Custo: 10
+Grupos independentes restantes: 2
+Conexão: 4 - 5
+Custo: 10
+Grupos independentes restantes: 1
