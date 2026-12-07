@@ -1,0 +1,15 @@
+X-001 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 
+X-002 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 
+X-003 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 
+X-004 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 
+X-005 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 

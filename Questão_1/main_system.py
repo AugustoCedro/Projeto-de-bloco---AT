@@ -25,7 +25,7 @@ memo_bytes = bit_array.buffer_info()[1] / 1024 / 1024
 print(f"Memória utilizada pelo array de bits: {memo_bytes:.2f} MB")
 
 #------------------------------------------------------------------------
-# APAGA O BANCO ANTIGO (se não existir, segue a execução normalmente)
+# APAGA O BANCO ANTIGO 
 
 DB = "sentinela.db"
 TABELA = "sentinela_table"
@@ -35,7 +35,7 @@ caminho = os.path.abspath(DB)
 if not os.path.exists(DB):
     print(f"Nada a apagar: {caminho} não existe. Continuando...")
 else:
-    # 1) Tenta apagar a tabela primeiro (e devolver o espaço em disco)
+    # 1) Tenta apagar a tabela primeiro 
     try:
         con = sqlite3.connect(DB)
         con.execute(f"DROP TABLE IF EXISTS {TABELA}")
@@ -46,7 +46,7 @@ else:
     except sqlite3.Error as e:
         print(f"Não deu pra apagar a tabela: {e}")
 
-    # 2) Apaga o arquivo .db (e arquivos auxiliares, se existirem)
+    # 2) Apaga o arquivo .db 
     for sufixo in ("", "-journal", "-wal", "-shm"):
         arquivo = DB + sufixo
         if os.path.exists(arquivo):
@@ -67,7 +67,7 @@ batch_size = db_size * 0.01
 
 connection = sqlite3.connect('sentinela.db')
 
-with open('Questão_1/historico.txt', 'r') as file:
+with open('historico.txt', 'r') as file:
     for line in file:
         line = line.strip()
         bloom_filter_add(line, bit_array, hash_size, bit_array_size)
@@ -98,12 +98,12 @@ definitive_queries = 0
 excluded_queries = 0
 false_alarms = 0
 
-folder = f'Questão_1/results/{configuration}'
+folder = f'results/{configuration}'
 os.makedirs(folder, exist_ok=True)
 
-with open('Questão_1/consultas.txt', 'r') as file, \
-    open(f'Questão_1/results/{configuration}/possivelmente_conhecido.txt', 'w') as unknown_records_file, \
-    open(f'Questão_1/results/{configuration}/definitivamente_desconhecido.txt', 'w') as known_records_file:
+with open('consultas.txt', 'r') as file, \
+    open(f'results/{configuration}/possivelmente_conhecido.txt', 'w') as unknown_records_file, \
+    open(f'results/{configuration}/definitivamente_desconhecido.txt', 'w') as known_records_file:
 
     for line in file:
         line = line.strip()
@@ -124,6 +124,11 @@ connection.close()
 
 consults_execution_time = time.perf_counter() - time_start
 
+if excluded_queries < 1:
+    false_alarm_rate = "Nenhuma taxa de alarmes falsos calculada, pois não houve consultas dispensadas."
+else:
+    false_alarm_rate = f"Taxa de alarmes falsos: {false_alarms / excluded_queries * 100:.2f}%"
+
 print("Criando resumo da execução...")
 
 summary = f'Quantidade de registros inseridos: {db_size}\n'
@@ -136,8 +141,8 @@ summary += f"Tempo de execucao das consultas: {consults_execution_time:.2f} segu
 summary += f"Quantidade de consultas dispensadas: {excluded_queries}\n"
 summary += f"Quantidade de consultas definitivas realizadas: {definitive_queries}\n"
 summary += f"Quantidade de alarmes falsos: {false_alarms}\n"
-summary += f"Taxa de alarmes falsos: {false_alarms / excluded_queries * 100:.2f}%\n"
+summary += f"Taxa de alarmes falsos: {false_alarm_rate}\n"
 
-with open(f'Questão_1/results/{configuration}/summary.txt', 'w') as summary_file:
+with open(f'results/{configuration}/summary.txt', 'w') as summary_file:
     summary_file.write(summary)
 

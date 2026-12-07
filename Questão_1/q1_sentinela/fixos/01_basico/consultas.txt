@@ -1,6 +1,0 @@
-USR-A
-USR-X
-USR-E
-USR-Y
-USR-C
-USR-X

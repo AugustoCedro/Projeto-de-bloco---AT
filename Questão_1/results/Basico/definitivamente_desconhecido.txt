@@ -1,0 +1,9 @@
+USR-A 
+ Classificacao: ENCONTRADO 
+ Verificacao definitiva: ENCONTRADO 
+USR-E 
+ Classificacao: ENCONTRADO 
+ Verificacao definitiva: ENCONTRADO 
+USR-C 
+ Classificacao: ENCONTRADO 
+ Verificacao definitiva: ENCONTRADO 

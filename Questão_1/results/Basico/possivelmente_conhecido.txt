@@ -1,0 +1,9 @@
+USR-X 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 
+USR-Y 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 
+USR-X 
+ Classificacao: DEFINITIVAMENTE_DESCONHECIDO 
+ Verificacao definitiva: DISPENSADA 

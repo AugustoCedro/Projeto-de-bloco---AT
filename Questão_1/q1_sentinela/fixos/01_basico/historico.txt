@@ -1,5 +1,0 @@
-USR-A
-USR-B
-USR-C
-USR-D
-USR-E
